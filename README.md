@@ -4,6 +4,9 @@ Plataforma digital colaborativa de monitoramento e mapeamento de problemas de sa
 ## Documentação
 https://docs.google.com/document/d/1zSb4PpZpvbQqBmWpF_Qozig7ocLxFTCyaYl4tb2FvS0/edit?tab=t.0
 
+### Protótipo do Figma
+https://www.figma.com/make/Ih2CJ3oSFQgHI1E0eIhk53/SaneaMap?p=f
+
 ## Autores do Projeto
 - Alicy Lucena Candido da Silva
 - Arthur Henrique Lima da Silva

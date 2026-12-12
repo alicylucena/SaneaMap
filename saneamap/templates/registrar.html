@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% set nav = 'registrar' %}
+{% block title %}Registrar Problema — SaneaMap{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+{% endblock %}
+{% block content %}
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <header class="flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Registrar problema de saneamento</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+          Preencha os passos abaixo para gerar sua prova documental. Não pedimos CPF nem RG.
+        </p>
+      </header>
+
+      <form id="form-registrar" novalidate class="flex flex-col gap-gutter-lg">
+
+        <!-- Passo 1: Foto + Localização -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Foto -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">1. Foto do problema</h2>
+              <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Obrigatório</span>
+            </div>
+
+            <div class="relative rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+              <img id="foto-preview" src="" alt="Pré-visualização da foto do problema" class="hidden w-full h-48 object-cover">
+              <div id="foto-vazia" class="w-full h-48 flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add_a_photo</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Nenhuma foto selecionada</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" id="btn-camera" onclick="abrirFoto(true)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-md">Tirar foto</span>
+              </button>
+              <button type="button" id="btn-galeria" onclick="abrirFoto(false)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-md">Anexar da galeria</span>
+              </button>
+              <button type="button" id="btn-remover-foto" onclick="removerFoto()" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-label text-label-md">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">delete</span>
+                <span data-design-text-token="label-md">Remover foto</span>
+              </button>
+              <input id="foto-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" aria-label="Selecionar foto do problema">
+            </div>
+
+            <p id="foto-erro" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+            <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">visibility_off</span>
+              <span>Orientação LGPD: evite fotografar rostos de pessoas ou placas de veículos.</span>
+            </p>
+          </section>
+
+          <!-- Localização -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">2. Local no mapa ou GPS</h2>
+              <button type="button" id="btn-gps" onclick="usarGPS()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">my_location</span>
+                <span data-design-text-token="label-sm">Usar meu GPS</span>
+              </button>
+            </div>
+
+            <div class="relative isolate rounded overflow-hidden border border-light-outline-variant h-48">
+              <div id="mapa-local" class="w-full h-full" role="application" aria-label="Mapa da Ilha de Itamaracá: toque para marcar o local do problema"></div>
+            </div>
+
+            <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm" id="local-endereco">Toque no mapa para marcar o local</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm" id="local-coords">—</span>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Passo 3: Tipo e Descrição Curta -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">3. Tipo de problema e descrição curta</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs relative" id="categoria-dropdown">
+              <span id="categoria-label" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Categoria</span>
+              <input type="hidden" id="categoria-input" name="categoria" value="Esgoto a céu aberto">
+              <button type="button" id="categoria-trigger" onclick="toggleCategoriaMenu()" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="categoria-label categoria-selected-text" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface flex items-center justify-between gap-gutter-sm hover:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <span class="flex items-center gap-gutter-sm">
+                  <span id="categoria-selected-icon" class="material-symbols-outlined text-light-primary text-headline-sm" aria-hidden="true">water_damage</span>
+                  <span id="categoria-selected-text" data-design-text-token="body-md">Esgoto a céu aberto</span>
+                </span>
+                <span id="categoria-chevron" class="material-symbols-outlined text-light-on-surface-variant text-headline-sm" aria-hidden="true">expand_more</span>
+              </button>
+
+              <ul id="categoria-menu" role="listbox" aria-labelledby="categoria-label" class="hidden absolute left-0 right-0 top-full mt-1 z-20 bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-xs shadow-sm">
+                <li>
+                  <button type="button" role="option" aria-selected="true" onclick="selectCategoria(&#39;Esgoto a céu aberto&#39;, &#39;water_damage&#39;, this)" class="categoria-option w-full text-left px-gutter-md py-gutter-sm flex items-center gap-gutter-sm bg-light-primary-container text-light-on-primary-container hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">water_damage</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Esgoto a céu aberto</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Água servida correndo na rua ou vala aberta</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" role="option" aria-selected="false" onclick="selectCategoria(&#39;Descarte irregular&#39;, &#39;delete_sweep&#39;, this)" class="categoria-option w-full text-left px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-headline-sm text-light-primary shrink-0" aria-hidden="true">delete_sweep</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Descarte irregular</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Entulho ou lixo acumulado em terreno ou mangue</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" role="option" aria-selected="false" onclick="selectCategoria(&#39;Falta de coleta&#39;, &#39;local_shipping&#39;, this)" class="categoria-option w-full text-left px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-headline-sm text-light-primary shrink-0" aria-hidden="true">local_shipping</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Falta de coleta</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Atraso ou ausência de caminhão de lixo na rua</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" role="option" aria-selected="false" onclick="selectCategoria(&#39;Bueiro entupido&#39;, &#39;flood&#39;, this)" class="categoria-option w-full text-left px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-headline-sm text-light-primary shrink-0" aria-hidden="true">flood</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Bueiro entupido</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Boca de lobo obstruída causando alagamento</span>
+                    </div>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Ponto de referência (opcional)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-headline-sm pointer-events-none" aria-hidden="true">place</span>
+                <input id="referencia" name="referencia" maxlength="120" placeholder="Ex.: em frente à escola" type="text" class="w-full rounded border border-light-outline bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+              </div>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="desc-curta" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Descrição curta</label>
+              <button type="button" id="btn-audio" onclick="toggleAudio()" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">mic</span>
+                <span data-design-text-token="label-sm">Gravar áudio</span>
+              </button>
+            </div>
+            <textarea id="desc-curta" name="descricao" rows="3" maxlength="280" placeholder="Descreva em poucas palavras o que está acontecendo (mín. 10 caracteres)" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary"></textarea>
+            <p id="audio-msg" class="hidden font-body text-body-sm text-light-on-surface-variant" role="status"></p>
+          </div>
+        </section>
+
+        <!-- Passo 4 e 5: LGPD, Anti-robô e Decisão de Publicar no Mapa -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">4. Consentimento (LGPD), segurança e publicação</h2>
+
+          <!-- Publicar no mapa -->
+          <div class="bg-light-primary-container text-light-on-primary-container rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <label class="flex items-center gap-gutter-md cursor-pointer">
+              <input id="toggle-publicar" type="checkbox" checked onchange="updatePublishNotice()" class="w-5 h-5 rounded border-light-primary text-light-primary focus:ring-light-primary shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-label-lg" data-design-text-token="label-lg">Publicar no mapa público da ilha</span>
+                <span id="publish-help-text" class="font-body text-body-sm" data-design-text-token="body-sm">
+                  Marcado: você receberá um código (SANE-AAAA-NNN) para acompanhar o status e o ponto aparecerá anonimizado no mapa de calor.
+                </span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Termo LGPD -->
+          <label class="flex items-center gap-gutter-md cursor-pointer p-gutter-sm rounded border border-light-outline-variant">
+            <input id="aceite-lgpd" type="checkbox" class="w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+              Li e aceito o <strong>Termo de Consentimento (LGPD — Lei nº 13.709/2018)</strong>. Autorizo o uso anônimo da foto e coordenadas geográficas para composição da prova e pressão institucional.
+            </span>
+          </label>
+
+          <!-- Anti-robô -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <label class="flex items-center gap-gutter-md cursor-pointer">
+              <input id="antirobo" type="checkbox" class="w-5 h-5 rounded border-light-outline text-light-secondary focus:ring-light-secondary">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Verificação anti-robô: sou morador/cidadão</span>
+            </label>
+            <span class="font-label text-label-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-light-secondary text-label-lg" aria-hidden="true">verified</span>
+              <span>Proteção ativa</span>
+            </span>
+          </div>
+
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <p id="form-erro" role="alert" class="hidden bg-light-error-container text-light-on-error-container rounded p-gutter-md font-body text-body-sm" data-design-text-token="body-sm"></p>
+
+          <div class="pt-gutter-sm flex flex-wrap items-center justify-end gap-gutter-md">
+            <a href="/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </a>
+            <button type="submit" id="btn-enviar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Gerar texto pronto e PDF da prova</span>
+            </button>
+          </div>
+        </section>
+
+      </form>
+
+    </main>
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/registrar.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% set nav = 'inicio' %}
+{% block title %}Início — SaneaMap{% endblock %}
+{% block content %}
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Aviso Institucional Obrigatório -->
+      <section aria-label="Aviso importante sobre o projeto" class="bg-light-warning-container text-light-on-warning-container border border-amarelo-sinalizacao rounded-md p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">info</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">O SaneaMap não é um canal oficial</h2>
+          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+            Não somos ouvidoria da Prefeitura de Itamaracá, Compesa ou Ministério Público. O SaneaMap organiza sua foto, localização e relato em uma prova técnica pronta para você protocolar diretamente nos canais oficiais.
+          </p>
+        </div>
+      </section>
+
+      <!-- Hero: Entenda o Projeto + Escolha o que fazer -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+              <span>Mapeando Soluções • Cidadania em Itamaracá</span>
+            </span>
+            <h1 class="font-headline text-display-lg text-light-primary text-balance" data-design-text-token="display-lg">
+              Transforme problemas de saneamento em prova organizada
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Na Ilha de Itamaracá, apenas 2,3% da população tem acesso à rede de esgoto (IBGE 2022). Em 30 segundos você registra o problema com foto e GPS, recebe o texto pronto e o PDF da prova para cobrar o órgão responsável.
+            </p>
+          </div>
+
+          <!-- Ações Principais -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-primary -->
+            <a href="/registrar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_a_photo</span>
+              <span data-design-text-token="label-lg">Registrar problema</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="/guia" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Ver guia de canais</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Painel de Atalhos do Fluxo -->
+        <aside class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">O que você deseja fazer agora?</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: card-interactive -->
+            <a href="/guia" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex items-center gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">alt_route</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">1. Descobrir o canal responsável</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Veja quem resolve esgoto, lixo, coleta ou bueiro</p>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="/registrar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex items-center gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">2. Registrar e gerar prova (PDF)</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Foto, ponto no mapa, descrição curta e LGPD</p>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="/acompanhar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex items-center gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">3. Acompanhar meu código</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Consulte status e dias em aberto (SANE-AAAA-NNN)</p>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="/mapa" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex items-center gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span class="w-10 h-10 rounded bg-light-error-container text-light-on-error-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">map</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">4. Ver mapa de calor da ilha</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pontos publicados e bairros com maior urgência</p>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Transparência Rápida da Ilha -->
+      <section aria-label="Indicadores da Ilha de Itamaracá" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Cobertura de esgoto (IBGE 2022)</span>
+          <span class="font-mono text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg"><span id="ind-cobertura">…</span></span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"><span id="ind-cobertura-txt">Menor índice de Pernambuco, afetando 24.540 moradores na ilha.</span></p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pontos publicados no mapa</span>
+          <span class="font-mono text-display-lg text-light-secondary tabular-nums" data-design-text-token="display-lg"><span id="ind-pontos">…</span></span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"><span id="ind-pontos-txt">Carregando…</span></p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Maior tempo sem resposta</span>
+          <span class="font-mono text-display-lg text-vermelho-urgencia tabular-nums" data-design-text-token="display-lg"><span id="ind-tempo">…</span></span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"><span id="ind-tempo-txt">Carregando…</span></p>
+        </article>
+      </section>
+
+    </main>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/inicio.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% set nav = 'guia' %}
+{% block title %}Guia de Canais — SaneaMap{% endblock %}
+{% block content %}
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <header class="flex flex-col gap-gutter-sm max-w-prose">
+        <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Guia de canais responsáveis</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Escolha o tipo de problema encontrado na rua para saber qual órgão oficial deve responder primeiro e qual alternativa usar se não houver retorno.
+        </p>
+      </header>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Lista de Tipos de Problema -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="Tipo de problema">
+          <button type="button" onclick="selectProblem(&#39;esgoto&#39;, this)" data-problem="esgoto" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="problem-card text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg flex flex-col gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">water_damage</span>
+            </span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Esgoto a céu aberto</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Água servida correndo na via, valas abertas ou extravasamento.</p>
+          </button>
+
+          <button type="button" onclick="selectProblem(&#39;descarte&#39;, this)" data-problem="descarte" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="problem-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span>
+            </span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Descarte irregular</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Entulho, lixo acumulado em terrenos, mangues ou calçadas.</p>
+          </button>
+
+          <button type="button" onclick="selectProblem(&#39;coleta&#39;, this)" data-problem="coleta" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="problem-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+            </span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Falta de coleta</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Atraso ou ausência de caminhão de lixo na rua ou bairro.</p>
+          </button>
+
+          <button type="button" onclick="selectProblem(&#39;bueiro&#39;, this)" data-problem="bueiro" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="problem-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">flood</span>
+            </span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Bueiro entupido</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Boca de lobo obstruída causando alagamento ou mau cheiro.</p>
+          </button>
+        </div>
+
+        <!-- Painel de Canal Responsável e Alternativa -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Canal responsável</span>
+              <span id="guia-selected-tag" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Esgoto a céu aberto</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="guia-canal-title" class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Compesa — Companhia Pernambucana de Saneamento</h2>
+              <p id="guia-canal-desc" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Responsável pela rede de esgotamento sanitário, manutenção de tubulações e extravasamentos. Atendimento pelo telefone 0800 081 0195 ou Agência Virtual Compesa.
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-light-secondary text-headline-sm" aria-hidden="true">swap_horiz</span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Alternativa se não houver solução</span>
+              </div>
+              <p id="guia-alt-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Registre também no portal Fala.BR (Ouvidoria) ou encaminhe a prova acumulada ao Ministério Público de Pernambuco (MPPE).
+              </p>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <a id="guia-registrar" href="/registrar?categoria=esgoto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_a_photo</span>
+                <span data-design-text-token="label-lg">Preparar prova para este canal</span>
+              </a>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Leva cerca de 30 segundos</span>
+            </footer>
+          </article>
+        </div>
+
+      </section>
+
+    </main>
+{% endblock %}
+{% block scripts %}
+  <script>window.CANAIS = {{ canais|tojson }};</script>
+  <script src="{{ url_for('static', filename='js/guia.js') }}"></script>
+{% endblock %}

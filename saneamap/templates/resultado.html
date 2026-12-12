@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% set nav = 'registrar' %}
+{% block title %}Resultado e Prova — SaneaMap{% endblock %}
+{% block content %}
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Cabeçalho de Sucesso + Código de Registro -->
+      <section class="bg-light-secondary-container text-light-on-secondary-container rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-lg shrink-0" aria-hidden="true">task_alt</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-md" id="res-titulo" data-design-text-token="headline-md">Prova pronta e registro publicado no mapa</h1>
+            <p id="res-sub" class="font-body text-body-md" data-design-text-token="body-md"></p>
+          </div>
+        </div>
+
+        <div id="res-codigo-box" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Código de registro</span>
+          <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg" id="res-codigo">—</span>
+        </div>
+      </section>
+
+      <!-- Texto Pronto + PDF da Prova -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Texto Pronto -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Texto pronto para protocolar</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cole no Fala.BR ou Compesa</span>
+            </header>
+            <div id="texto-pronto" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md font-body text-body-sm text-light-on-surface flex flex-col gap-gutter-xs">
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-md">
+            <button type="button" onclick="copyText()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">content_copy</span>
+              <span id="copy-label" data-design-text-token="label-lg">Copiar texto pronto</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- PDF da Prova -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Dossiê PDF da prova</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm"><span id="pdf-size">PDF</span></span>
+            </header>
+            <div class="flex items-center gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md">
+              <img id="pdf-thumb" src="" alt="Miniatura da foto anexada no PDF da prova" class="hidden w-24 h-20 object-cover rounded-sm shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md"><span id="pdf-nome">Prova_SaneaMap.pdf</span></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"><span id="pdf-desc">Inclui foto, coordenadas GPS e carimbo de data/hora.</span></span>
+              </div>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-md">
+            <button type="button" id="btn-pdf" onclick="baixarPDF()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Baixar PDF da prova</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Três Caminhos Após o Registro -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Próximos passos: escolha seu caminho</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Caminho 1: Canal Oficial -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">1. Levar ao canal oficial</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Abra o canal responsável, cole o texto e anexe o PDF para gerar seu protocolo oficial por conta própria.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-gutter-sm">
+              <a href="https://servicos.compesa.com.br" target="_blank" rel="noopener" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Compesa</a>
+              <a href="https://falabr.cgu.gov.br" target="_blank" rel="noopener" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Fala.BR</a>
+              <a href="https://portal.mppe.mp.br" target="_blank" rel="noopener" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">MPPE</a>
+            </footer>
+          </article>
+
+          <!-- Caminho 2: Acompanhar -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">2. Acompanhar protocolo</h3>
+              <p id="caminho2-texto" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant">
+              <a href="/acompanhar" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md">Ir para Acompanhar</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Caminho 3: Mapa -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">map</span>
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">3. Ver no mapa da ilha</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                veja os pontos publicados e a mancha de calor dos bairros mais afetados em Itamaracá.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant">
+              <a href="/mapa" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md">Abrir Mapa de Calor</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/resultado.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{
+  "cobertura_esgoto": {
+    "valor": "2,3%",
+    "fonte": "IBGE 2022",
+    "descricao": "Menor índice de Pernambuco, afetando 24.540 moradores na ilha.",
+    "_aviso": "Valor trazido do protótipo do Stitch. Confirme a fonte antes de apresentar. Deixe \"valor\" como null para exibir 'dado não disponível'."
+  }
+}

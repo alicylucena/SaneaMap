@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% set nav = 'acompanhar' %}
+{% block title %}Acompanhar Protocolo — SaneaMap{% endblock %}
+{% block content %}
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <header class="flex flex-col gap-gutter-sm max-w-prose">
+        <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Acompanhar protocolo</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Disponível para quem marcou &#34;Publicar no mapa&#34; ao registrar. Digite seu código para ver o status e há quantos dias o problema está em aberto.
+        </p>
+      </header>
+
+      <!-- Busca por Código -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg">
+        <form id="form-protocolo" onsubmit="consultar(event)" novalidate class="flex flex-wrap items-end gap-gutter-md">
+          <div class="flex-1 min-w-[240px]">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Código do protocolo</span>
+              <input id="protocol-input" type="text" maxlength="20" autocomplete="off" placeholder="Ex: SANE-2026-042" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+            </label>
+          </div>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Consultar protocolo</span>
+          </button>
+        </form>
+      </section>
+
+    <p id="res-erro" role="alert" class="hidden bg-light-error-container text-light-on-error-container rounded-md p-gutter-md font-body text-body-md max-w-5xl w-full mx-auto" data-design-text-token="body-md"></p>
+
+      <!-- Resultado da Consulta -->
+      <section aria-label="Detalhes do protocolo consultado" id="res-section" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg" id="res-code"></span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" id="res-title"></h2>
+            <p id="res-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>
+          </div>
+
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <!-- COMPONENT: badge-warning -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" id="res-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true"><span id="res-icon">pending_actions</span></span>
+              <span data-design-text-token="label-sm" id="res-status"></span>
+            </span>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-mono text-display-lg text-vermelho-urgencia tabular-nums" data-design-text-token="display-lg" id="res-days"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">dias em aberto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linha do Tempo -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Histórico público de acompanhamento</h3>
+          <ol id="res-timeline" class="flex flex-col gap-gutter-md border-l-2 border-light-outline-variant pl-gutter-lg"></ol>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <a id="res-mapa" href="/mapa" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">map</span>
+            <span>Ver este ponto no mapa de calor</span>
+          </a>
+          <a id="res-privacidade" href="/privacidade" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:underline" data-design-text-token="label-md">
+            <span>Solicitar correção ou exclusão deste registro (LGPD)</span>
+          </a>
+        </footer>
+      </section>
+
+    </main>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/acompanhar.js') }}"></script>
+{% endblock %}

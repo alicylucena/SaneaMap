@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% set nav = 'privacidade' %}
+{% block title %}Privacidade e Dados — SaneaMap{% endblock %}
+{% block content %}
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <header class="flex flex-col gap-gutter-sm max-w-prose">
+        <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Privacidade e controle dos seus dados (LGPD)</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          A qualquer momento você pode solicitar a exclusão ou a correção de um registro publicado no SaneaMap, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+        </p>
+      </header>
+
+      <!-- Garantia de Não Armazenamento -->
+      <section class="bg-light-secondary-container text-light-on-secondary-container rounded-md p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Coleta mínima e registro sem publicação</h2>
+          <p class="font-body text-body-md" data-design-text-token="body-md">
+            Não exigimos CPF, RG ou nome completo. Se você não marcou &#34;Publicar no mapa&#34; ao registrar, nenhum dado ficou salvo em nossos servidores — você apenas gerou o texto e o PDF da prova localmente.
+          </p>
+        </div>
+      </section>
+
+      <!-- Formulário de Solicitação LGPD -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg">
+        <form id="form-privacidade" onsubmit="enviarSolicitacao(event)" novalidate class="flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Solicitar exclusão ou correção</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tipo de solicitação</span>
+              <select id="priv-tipo" name="tipo" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+                <option value="exclusao">Excluir registro e foto do mapa</option>
+                <option value="correcao">Corrigir descrição ou localização</option>
+                <option value="remover_foto">Remover foto por conter rosto ou placa</option>
+              </select>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Código do protocolo</span>
+              <input id="priv-codigo" name="codigo" maxlength="20" autocomplete="off" type="text" placeholder="Ex: SANE-2026-048" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Detalhes da solicitação</span>
+            <textarea id="priv-descricao" name="descricao" maxlength="1000" rows="3" placeholder="Informe o que deve ser corrigido ou o motivo da exclusão..." class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary"></textarea>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs max-w-md">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">E-mail ou WhatsApp para retorno (opcional)</span>
+            <input id="priv-contato" name="contato" maxlength="120" type="text" placeholder="Somente se desejar confirmação da exclusão" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+          </label>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <input type="text" id="priv-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <span id="privacy-feedback" role="status" class="font-body text-body-sm text-light-secondary" data-design-text-token="body-sm"></span>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Enviar solicitação LGPD</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/privacidade.js') }}"></script>
+{% endblock %}

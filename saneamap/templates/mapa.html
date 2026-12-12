@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% set nav = 'mapa' %}
+{% block title %}Mapa de Calor — SaneaMap{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+{% endblock %}
+{% block content %}
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Mapa de calor da Ilha de Itamaracá</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            <span id="mapa-sub">Visualize os pontos publicados e as manchas de calor por concentração e tempo em aberto.</span>
+          </p>
+        </div>
+
+        <!-- Filtros por Tipo -->
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filtrar pontos por tipo">
+          <button type="button" data-filtro="todos" onclick="filtrar('todos')" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Todos (<span data-cont="todos">0</span>)</button>
+          <button type="button" data-filtro="esgoto" onclick="filtrar('esgoto')" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Esgoto (<span data-cont="esgoto">0</span>)</button>
+          <button type="button" data-filtro="descarte" onclick="filtrar('descarte')" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Descarte (<span data-cont="descarte">0</span>)</button>
+          <button type="button" data-filtro="coleta" onclick="filtrar('coleta')" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Coleta (<span data-cont="coleta">0</span>)</button>
+          <button type="button" data-filtro="bueiro" onclick="filtrar('bueiro')" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Bueiro (<span data-cont="bueiro">0</span>)</button>
+        </div>
+      </header>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Mapa Interativo com Manchas de Calor -->
+        <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="relative isolate w-full h-[500px] bg-light-surface-container-low">
+            <div id="mapa-calor" class="w-full h-full" role="application" aria-label="Mapa de calor da Ilha de Itamaracá com os pontos publicados"></div>
+            <p id="mapa-vazio" class="hidden absolute left-1/2 top-gutter-md -translate-x-1/2 z-[500] bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Nenhum ponto publicado para este filtro ainda.</p>
+          </div>
+
+          <!-- Legenda -->
+          <div class="p-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface-container-lowest">
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+                <span class="w-3 h-3 rounded-full bg-vermelho-urgencia inline-block"></span>
+                <span>Alta urgência (&gt; 30 dias)</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+                <span class="w-3 h-3 rounded-full bg-amarelo-sinalizacao inline-block"></span>
+                <span>Em acompanhamento</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+                <span class="w-3 h-3 rounded-full bg-verde-mangue inline-block"></span>
+                <span>Resolvido</span>
+              </span>
+            </div>
+            <a href="/registrar" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">+ Adicionar novo ponto</a>
+          </div>
+        </div>
+
+        <!-- Painel Lateral: Ranking de Negligência + Pontos Recentes -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ranking de negligência por bairro</h2>
+            <ul id="ranking" class="flex flex-col gap-gutter-sm"><li class="font-body text-body-sm text-light-on-surface-variant">Carregando…</li></ul>
+            <p id="ranking-criterio" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Critério: maior tempo em aberto entre os pontos ainda não resolvidos de cada bairro; empate pela quantidade de pontos.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pontos publicados recentes</h2>
+            <div id="recentes" class="flex flex-col gap-gutter-sm"><span class="font-body text-body-sm text-light-on-surface-variant">Carregando…</span></div>
+          </article>
+        </aside>
+
+      </section>
+
+    </main>
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+  <script src="{{ url_for('static', filename='js/mapa.js') }}"></script>
+{% endblock %}

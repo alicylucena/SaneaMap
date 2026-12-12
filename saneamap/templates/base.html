@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="{{ url_for('static', filename='js/tailwind-config.js') }}"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto:wght@400;500;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/acessibilidade.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra de Acessibilidade -->
+    <div class="bg-light-primary text-light-on-primary py-gutter-xs px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ilha de Itamaracá • Plataforma Cidadã Independente</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="adjustFont(-1)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:opacity-90" aria-label="Diminuir tamanho da fonte">
+            <span data-design-text-token="label-sm">A-</span>
+          </button>
+          <button type="button" onclick="adjustFont(1)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:opacity-90" aria-label="Aumentar tamanho da fonte">
+            <span data-design-text-token="label-sm">A+</span>
+          </button>
+          <button type="button" onclick="toggleContrast()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:opacity-90">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">contrast</span>
+            <span data-design-text-token="label-sm">Alto contraste</span>
+          </button>
+          <button type="button" id="btn-ouvir" onclick="toggleSpeech()" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:opacity-90">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-sm">Ouvir página</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cabeçalho Principal -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">SaneaMap</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Itamaracá • PE</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="/"{% if nav == 'inicio' %} aria-current="page"{% endif %} class="{% if nav == 'inicio' %}px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md{% else %}px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md{% endif %}" data-design-text-token="label-md">Início</a>
+          <a href="/guia"{% if nav == 'guia' %} aria-current="page"{% endif %} class="{% if nav == 'guia' %}px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md{% else %}px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md{% endif %}" data-design-text-token="label-md">Guia</a>
+          <a href="/registrar"{% if nav == 'registrar' %} aria-current="page"{% endif %} class="{% if nav == 'registrar' %}px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md{% else %}px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md{% endif %}" data-design-text-token="label-md">Registrar</a>
+          <a href="/mapa"{% if nav == 'mapa' %} aria-current="page"{% endif %} class="{% if nav == 'mapa' %}px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md{% else %}px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md{% endif %}" data-design-text-token="label-md">Mapa</a>
+          <a href="/acompanhar"{% if nav == 'acompanhar' %} aria-current="page"{% endif %} class="{% if nav == 'acompanhar' %}px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md{% else %}px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md{% endif %}" data-design-text-token="label-md">Acompanhar</a>
+          <a href="/privacidade"{% if nav == 'privacidade' %} aria-current="page"{% endif %} class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded {% if nav == 'privacidade' %}bg-light-primary text-light-on-primary{% else %}border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low{% endif %} font-label text-label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">shield_person</span>
+            <span data-design-text-token="label-md">Privacidade</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+{% block content %}{% endblock %}
+
+    <!-- Rodapé -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-lg px-gutter-lg mt-auto">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          SaneaMap — Plataforma cidadã independente em Ilha de Itamaracá (PE). Não somos canal oficial da prefeitura, Compesa ou MPPE.
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <a href="/privacidade" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Privacidade e LGPD</a>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Acessibilidade WCAG AAA</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/acessibilidade.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body></html>

@@ -1,0 +1,27 @@
+{
+  "esgoto": {
+    "tag": "Esgoto a céu aberto",
+    "title": "Compesa — Companhia Pernambucana de Saneamento",
+    "desc": "Responsável pela rede de esgotamento sanitário, manutenção de tubulações e extravasamentos. Atendimento pelo telefone 0800 081 0195 ou Agência Virtual Compesa.",
+    "alt": "Registre também no portal Fala.BR (Ouvidoria) ou encaminhe a prova acumulada ao Ministério Público de Pernambuco (MPPE)."
+  },
+  "descarte": {
+    "tag": "Descarte irregular",
+    "title": "Prefeitura de Itamaracá — Limpeza Urbana e Meio Ambiente",
+    "desc": "Responsável pela remoção de pontos viciados de lixo, fiscalização de terrenos e proteção de áreas de mangue na ilha.",
+    "alt": "Protocole no Fala.BR selecionando o município de Ilha de Itamaracá ou acione o MPPE em casos próximos a áreas ambientais."
+  },
+  "coleta": {
+    "tag": "Falta de coleta",
+    "title": "Prefeitura de Itamaracá — Secretaria de Serviços Públicos",
+    "desc": "Responsável pelo cumprimento do calendário de coleta domiciliar de resíduos sólidos nos bairros da ilha.",
+    "alt": "Caso a interrupção passe de 72 horas, formalize no Fala.BR com a foto e data da prova gerada no SaneaMap."
+  },
+  "bueiro": {
+    "tag": "Bueiro entupido",
+    "title": "Prefeitura de Itamaracá — Infraestrutura e Drenagem",
+    "desc": "Responsável pela desobstrução de galerias pluviais, bocas de lobo e drenagem urbana para evitar alagamentos.",
+    "alt": "Se houver retorno de esgoto doméstico pelo bueiro, acione também a Compesa (0800 081 0195) e registre no Fala.BR."
+  },
+  "_aviso": "Textos trazidos do protótipo do Stitch. Confira telefones e canais antes da entrega; edite aqui para atualizar o Guia de Canais."
+}

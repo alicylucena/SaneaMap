@@ -1,0 +1,21 @@
+/* Foco visível para navegação por teclado */
+:focus-visible { outline: 3px solid #E9C46A; outline-offset: 2px; }
+
+/* Alto contraste (ativado pelo botão da barra de acessibilidade) */
+html.alto-contraste body { background: #000 !important; color: #fff !important; }
+html.alto-contraste *:not(.leaflet-container):not(.leaflet-container *) {
+  background-color: #000 !important; color: #fff !important;
+  border-color: #fff !important; box-shadow: none !important; text-shadow: none !important;
+}
+html.alto-contraste a { color: #ffff00 !important; text-decoration: underline; }
+html.alto-contraste a *, html.alto-contraste button * { color: inherit !important; }
+html.alto-contraste button, html.alto-contraste a[class*="bg-"], html.alto-contraste select,
+html.alto-contraste input, html.alto-contraste textarea { border: 2px solid #fff !important; }
+html.alto-contraste :focus-visible { outline: 4px solid #ffff00 !important; outline-offset: 3px; }
+html.alto-contraste img { filter: grayscale(1) contrast(1.25); }
+html.alto-contraste [aria-current="page"] { background-color: #fff !important; color: #000 !important; }
+html.alto-contraste [aria-current="page"] * { color: #000 !important; }
+html.alto-contraste .leaflet-container { filter: grayscale(1) contrast(1.4); }
+html.alto-contraste [aria-pressed="true"] { background-color: #fff !important; color: #000 !important; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

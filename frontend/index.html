@@ -1,52 +1,396 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaneaMap · Mapeando soluções. Cidadania em Itamaracá.</title>
+  <meta name="description" content="Plataforma cívica de Itamaracá: transformamos relatos da comunidade em provas geolocalizadas para cobrar soluções dos órgãos públicos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <nav class="topbar">
-        <p>Acessibilidade</p>
-        <button class="DiminuirLetra">A-</button>
-        <span>100%</span>
-        <button class="AumentarLetra">A+</button>
-        <button class="ModoEscuro">Alto contraste</button>
-        <button class="Voz"> Leitor de voz</button>
-        
-        </nav>
-        <nav class="navbar">
-            <img src="" alt="logo">
-            <a href="#">início</a>
-            <a href="#">Registrar denúncia</a>
-            <a href="#">Mapa de calor</a>
-            <a href="#">Protocolos</a>
-            <a href="#">soluções</a>
-            <a href="#">Sobre</a>
 
-            <button class="Entrar">Entrar</button>
-        </nav>
-    </header>
-    <main>
-        <div class="inicio">
-            <p>PLATAFORMA CÍVICA DE ITAMARACÁ</p>
-            <h1>Mapeando soluções.<br> Cidadania em Itamaracá.</h1>
-            <p>Transformamos relatos da comunidade em provas geolocalizadas para cobrar soluções dos órgãos públicos.</p>
-            <div class="Container">100% anônimo e seguro <br>
-Não pedimos CPF nem cadastro obrigatório. Denuncie sem medo.</div>
+<!-- ============ ÍCONES (sprite SVG) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 5.55a2 2 0 0 0 1.79 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.28a2 2 0 0 1-1.79 0l-4.21-2.1a2 2 0 0 0-1.79 0l-3.66 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.55-2.28a2 2 0 0 1 1.79 0z"/><path d="M15 5.76v15M9 3.24v15"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ BARRA DE ACESSIBILIDADE ============ -->
+<div class="a11y-bar">
+  <div class="container a11y-inner">
+    <span class="a11y-title">Acessibilidade</span>
+    <div class="a11y-controls">
+      <button id="fontDown" aria-label="Diminuir fonte">A−</button>
+      <span id="fontLabel" class="a11y-scale" aria-live="polite">100%</span>
+      <button id="fontUp" aria-label="Aumentar fonte">A+</button>
+      <button id="contrastBtn" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg> Alto contraste</button>
+      <button id="voiceBtn" aria-pressed="false"><svg class="icon"><use href="#i-headphones"/></svg> <span>Leitor de voz</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#inicio" aria-label="SaneaMap - início">
+        <img src="../design/logo-saneamap.png" alt="logo do Saneamap">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+
+    <nav id="mainNav" class="main-nav" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#registrar">Registrar denúncia</a>
+      <a href="#mapa">Mapa de calor</a>
+      <a href="#protocolos">Protocolos</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#sobre">Sobre</a>
+      <button class="btn-login" id="loginBtn"><svg class="icon"><use href="#i-user"/></svg> Entrar</button>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Plataforma cívica de Itamaracá</p>
+        <h1>Mapeando soluções.<br><span>Cidadania em Itamaracá.</span></h1>
+        <p class="lead">Transformamos relatos da comunidade em provas geolocalizadas para cobrar soluções dos órgãos públicos.</p>
+
+        <div class="trust-card">
+          <span class="trust-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <div>
+            <strong>100% anônimo e seguro</strong>
+            <p>Não pedimos CPF nem cadastro obrigatório. Denuncie sem medo.</p>
+          </div>
         </div>
-        <button class="Registro">Registrar problema</button>
-        <button class="WhatsApp">WhatsApp</button>
-        <button class="Mapa">Ver mapa de calor</button>
 
-        <section class="Indicadores">
-            <div class="card1"><p>2,3%<br> Cobertura de rede de esgoto<br><small><p>Fonte: IBGE</p></small></div>
-            <div class="card2"><p>142<br> Registro neste mês<br><small><p>Atualizado hoje</p></small></div>
-            <div class="card3"><p>47 dias<br> Espera média por solução<br><small><p>Ocorrências em aberto</p></small></div>
-        </section>
+        <div class="hero-actions">
+          <a href="#registrar" class="btn btn-yellow">Registrar problema <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="#mapa" class="btn btn-navy"><svg class="icon"><use href="#i-map"/></svg> Ver mapa de calor</a>
+          <a href="#" class="btn btn-green js-whatsapp"><svg class="icon"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+        </div>
+      </div>
 
-        <p></p>
-    </main>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="island-box">
+          <svg class="island-svg" viewBox="0 0 260 520">
+            <path class="island-shape" d="M130 12C165 8 205 60 208 120c3 50-18 80 7 140 25 60 30 120 10 170-20 50-75 85-115 75-40-10-70-65-65-125 5-60-25-100-15-160 10-60 30-90 50-140 15-40 25-65 50-68Z"/>
+            <path class="island-road" d="M158 40c-4 40 6 60-2 90s-20 50-18 90c2 40 20 60 14 110s-20 70-20 100"/>
+            <path class="island-branch" d="M90 270c20-30 50-50 90-70M165 400c20-30 50-50 80-60" transform="translate(-30,-60) scale(1)"/>
+          </svg>
+          <span class="mini-pin red" style="top:22%;left:61%"><svg class="icon"><use href="#i-pin"/></svg></span><em class="mini-label" style="top:30%;left:48%">Pilar</em>
+          <span class="mini-pin orange" style="top:61%;left:36%"><svg class="icon"><use href="#i-pin"/></svg></span><em class="mini-label" style="top:67%;left:25%">Jaguaribe</em>
+          <span class="mini-pin teal" style="top:88%;left:60%"><svg class="icon"><use href="#i-pin"/></svg></span><em class="mini-label" style="top:94%;left:44%">Forte Orange</em>
+        </div>
+        <div class="float-card">
+          <svg class="icon"><use href="#i-users"/></svg>
+          <div><strong><span class="js-month-count">142</span> registros</strong><small>mapeados este mês</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats-card">
+        <div class="stat">
+          <span class="stat-icon"><svg class="icon"><use href="#i-waves"/></svg></span>
+          <div>
+            <p class="stat-num"><span data-count="2.3" data-decimals="1">2,3</span>%</p>
+            <strong>Cobertura de rede de esgoto</strong>
+            <small>Fonte: IBGE</small>
+          </div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+          <div>
+            <p class="stat-num"><span class="js-month-count" data-count="142">142</span> <em class="trend"><svg class="icon"><use href="#i-up"/></svg>12%</em></p>
+            <strong>Registros neste mês</strong>
+            <small>Atualizado hoje</small>
+          </div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon red"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <div>
+            <p class="stat-num"><span data-count="47">47</span> dias</p>
+            <strong>Espera média por solução</strong>
+            <small>Ocorrências em aberto</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTRAR ============ -->
+  <section class="section register" id="registrar">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow">Faça sua voz chegar mais longe</p>
+        <h2>Registre um problema em poucos passos</h2>
+        <p class="sub">Sem burocracia, sem exposição. Leva menos de 2 minutos.</p>
+      </header>
+
+      <div class="register-grid">
+        <form class="report-card" id="reportForm" novalidate>
+          <div class="step-label"><span>01</span><i></i><span>Tipo do problema</span></div>
+          <div class="type-grid" role="radiogroup" aria-label="Tipo do problema">
+            <button type="button" class="type-opt is-selected" role="radio" aria-checked="true" data-type="esgoto"><svg class="icon"><use href="#i-waves"/></svg>Esgoto a céu aberto<span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></button>
+            <button type="button" class="type-opt" role="radio" aria-checked="false" data-type="lixo"><svg class="icon"><use href="#i-trash"/></svg>Acúmulo de lixo<span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></button>
+            <button type="button" class="type-opt" role="radio" aria-checked="false" data-type="agua"><svg class="icon"><use href="#i-drop"/></svg>Falta d'água<span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></button>
+            <button type="button" class="type-opt" role="radio" aria-checked="false" data-type="bueiro"><svg class="icon"><use href="#i-map"/></svg>Bueiro entupido<span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></button>
+          </div>
+
+          <div class="step-label"><span>02</span><i></i><span>Foto e localização</span></div>
+          <div class="upload-grid">
+            <label class="upload-box" id="photoBox">
+              <input type="file" id="photoInput" accept="image/png,image/jpeg" hidden>
+              <svg class="icon lg"><use href="#i-camera"/></svg>
+              <div><strong id="photoTitle">Adicionar foto</strong><small id="photoSub">JPG ou PNG, até 10 MB</small></div>
+              <svg class="icon end"><use href="#i-upload"/></svg>
+            </label>
+            <button type="button" class="upload-box" id="geoBtn">
+              <svg class="icon lg"><use href="#i-locate"/></svg>
+              <div><strong id="geoTitle">Usar minha localização</strong><small id="geoSub">GPS seguro e preciso</small></div>
+            </button>
+          </div>
+
+          <button type="submit" class="btn btn-yellow btn-block">Gerar protocolo anônimo <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </form>
+
+        <aside class="wa-card">
+          <div class="wa-head">
+            <span class="wa-badge"><svg class="icon"><use href="#i-whatsapp"/></svg></span>
+            <div><small>Opção mais rápida</small><h3>Denuncie pelo WhatsApp</h3></div>
+          </div>
+          <p>Envie foto, áudio e localização. Nosso bot organiza tudo e gera seu protocolo.</p>
+          <div class="qr" id="qr" role="img" aria-label="QR Code ilustrativo do WhatsApp"></div>
+          <a href="#" class="btn btn-green btn-block js-whatsapp"><svg class="icon"><use href="#i-whatsapp"/></svg> Abrir conversa</a>
+          <p class="wa-note"><svg class="icon"><use href="#i-lock"/></svg> Seus dados continuam protegidos</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RADAR / MAPA DE CALOR ============ -->
+  <section class="section radar" id="mapa">
+    <div class="container">
+      <header class="radar-head">
+        <div>
+          <p class="eyebrow light">Radar comunitário</p>
+          <h2>Veja onde a ilha precisa de atenção</h2>
+          <p class="sub">Dados alimentados por moradores, turistas e comerciantes.</p>
+        </div>
+        <label class="switch-card">
+          <svg class="icon"><use href="#i-waves"/></svg>
+          <span><strong>Pontos turísticos e praias</strong><small>Ver balneabilidade e alertas</small></span>
+          <input type="checkbox" id="beachToggle" role="switch">
+          <i class="switch"></i>
+        </label>
+      </header>
+
+      <div class="radar-panel">
+        <div class="radar-map">
+          <div class="radar-island">
+            <svg viewBox="0 0 300 560" class="radar-svg" aria-hidden="true">
+              <path d="M150 14C190 8 235 62 238 130c3 55-20 90 8 158 28 66 34 134 10 190-24 56-90 90-135 78-45-12-80-72-74-140 6-66-28-110-16-176 12-66 34-100 58-154 18-44 30-70 61-72Z" fill="#efe9d9" stroke="#fff" stroke-width="12"/>
+              <path d="M172 38c-6 44 6 70-4 104s-24 56-20 104c4 46 24 70 16 128s-22 80-24 108" fill="none" stroke="#c4c0ad" stroke-width="5" stroke-linecap="round"/>
+              <path d="M70 250c30-40 70-60 118-76M140 410c30-40 70-66 110-76" fill="none" stroke="#c4c0ad" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <div class="pin" style="top:19%;left:49%"><span class="pin-dot red"><svg class="icon"><use href="#i-pin"/></svg></span><b class="pin-tag red">Pilar</b></div>
+            <div class="pin" style="top:54%;left:11%"><span class="pin-dot orange"><svg class="icon"><use href="#i-pin"/></svg></span><b class="pin-tag orange">Jaguaribe</b></div>
+            <div class="pin" style="top:79%;left:41%"><span class="pin-dot red"><svg class="icon"><use href="#i-pin"/></svg></span><b class="pin-tag red">Baixa Verde</b></div>
+            <div class="pin" style="top:94%;left:12%"><span class="pin-dot teal"><svg class="icon"><use href="#i-pin"/></svg></span><b class="pin-tag teal">Forte Orange</b></div>
+
+            <div class="pin beach" hidden style="top:10%;left:70%"><span class="pin-dot sea"><svg class="icon"><use href="#i-waves"/></svg></span><b class="pin-tag sea">Praia do Pilar · própria</b></div>
+            <div class="pin beach" hidden style="top:40%;left:73%"><span class="pin-dot sea"><svg class="icon"><use href="#i-waves"/></svg></span><b class="pin-tag sea">Jaguaribe · atenção</b></div>
+            <div class="pin beach" hidden style="top:68%;left:70%"><span class="pin-dot sea"><svg class="icon"><use href="#i-waves"/></svg></span><b class="pin-tag sea">Baixa Verde · própria</b></div>
+          </div>
+          <span class="ocean-label">Oceano Atlântico</span>
+          <ul class="legend">
+            <li><i class="dot red"></i>Crítico</li>
+            <li><i class="dot orange"></i>Atenção</li>
+            <li><i class="dot teal"></i>Monitorado</li>
+          </ul>
+        </div>
+
+        <aside class="radar-list">
+          <header>
+            <div><small>Ocorrências próximas</small><strong><span id="activeCount">28</span> registros ativos</strong></div>
+            <a href="#protocolos" class="round-btn" aria-label="Ver protocolos"><svg class="icon"><use href="#i-chevron"/></svg></a>
+          </header>
+          <div id="radarItems"></div>
+          <a href="#protocolos" class="link-arrow">Ver todas as ocorrências <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROTOCOLOS ============ -->
+  <section class="section protocols" id="protocolos">
+    <div class="container">
+      <header class="protocols-head">
+        <div>
+          <p class="eyebrow">Transparência em tempo real</p>
+          <h2>Acompanhe cada protocolo</h2>
+          <p class="sub">Da denúncia ao resultado, todos podem fiscalizar.</p>
+        </div>
+        <label class="search">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input type="search" id="searchInput" placeholder="Buscar protocolo..." aria-label="Buscar protocolo">
+        </label>
+      </header>
+      <div class="protocol-table" id="protocolList"></div>
+      <p class="empty" id="emptyMsg" hidden>Nenhum protocolo encontrado.</p>
+    </div>
+  </section>
+
+  <!-- ============ MURAL DE VITÓRIAS ============ -->
+  <section class="section mural" id="mural">
+    <div class="container mural-grid">
+      <div>
+        <p class="eyebrow">Mural de vitórias</p>
+        <h2>Quando a comunidade se une,<br><span>a ilha muda.</span></h2>
+        <p class="sub">Cada resultado é prova de que registrar, acompanhar e cobrar funciona.</p>
+        <div class="big-stat"><b><span data-count="38">38</span></b><p>problemas resolvidos<br><strong>nos últimos 6 meses</strong></p></div>
+        <a href="#" class="link-arrow">Ver todas as conquistas <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <figure class="before-after">
+        <div class="ba-photos">
+          <div class="ba-img"><img src="../frontend/imagens/antes-canal-sujo.jpg" alt="Canal com lixo antes da mobilização" loading="lazy"><span class="ba-tag">Antes</span></div>
+          <div class="ba-img"><img src="../frontend/imagens/depois-canal-limpo.jpg" alt="Canal limpo e com plantas depois da mobilização" loading="lazy"><span class="ba-tag ok">Depois</span></div>
+        </div>
+        <figcaption>
+          <div><small>Jaguaribe · SANE-2026-084</small><strong>Canal limpo após mobilização</strong></div>
+          <span class="badge-ok"><svg class="icon"><use href="#i-check"/></svg> Resolvido em 21 dias</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ SOLUÇÕES ============ -->
+  <section class="section solutions" id="solucoes">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow">Da denúncia à transformação</p>
+        <h2>Soluções que já começam no mapa</h2>
+      </header>
+      <div class="cards-4">
+        <article class="sol-card">
+          <span class="sol-icon"><svg class="icon"><use href="#i-doc"/></svg></span>
+          <small>Cobrança pública</small>
+          <h3>Dossiês automáticos</h3>
+          <p>Cada denúncia validada entra em um relatório por bairro, com fotos, localização, tempo em aberto e número de pessoas afetadas.</p>
+          <a href="#" class="link-arrow sm" data-more="Dossiês automáticos">Saiba mais <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="sol-card">
+          <span class="sol-icon"><svg class="icon"><use href="#i-trash"/></svg></span>
+          <small>Descarte consciente</small>
+          <h3>Rede de ecopontos</h3>
+          <p>Uma rede comunitária ajuda moradores e comerciantes a encontrar o destino correto para resíduos que não devem ficar nas ruas.</p>
+          <a href="#" class="link-arrow sm" data-more="Rede de ecopontos">Saiba mais <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="sol-card">
+          <span class="sol-icon"><svg class="icon"><use href="#i-drop"/></svg></span>
+          <small>Saneamento local</small>
+          <h3>Fossas biodigestoras</h3>
+          <p>Soluções descentralizadas podem reduzir o despejo de esgoto enquanto a rede pública não alcança toda a ilha.</p>
+          <a href="#" class="link-arrow sm" data-more="Fossas biodigestoras">Saiba mais <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="sol-card">
+          <span class="sol-icon gold"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <small>Turismo responsável</small>
+          <h3>Passaporte Turista Limpo</h3>
+          <p>Ações positivas viram pontos e benefícios, aproximando visitantes, moradores e o comércio parceiro.</p>
+          <a href="#" class="link-arrow sm" data-more="Passaporte Turista Limpo">Saiba mais <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA / SOBRE ============ -->
+  <section class="cta" id="sobre">
+    <div class="container cta-grid">
+      <div>
+        <p class="eyebrow light">Uma ilha, muitas vozes</p>
+        <h2>Saneamento também é dignidade e cidadania.</h2>
+      </div>
+      <p class="cta-text">O SaneaMap é uma iniciativa independente feita para dar visibilidade aos problemas e força a quem vive e cuida de Itamaracá.</p>
+      <a href="#registrar" class="btn btn-yellow">Fazer minha parte <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p class="foot-tag">Mapeando soluções.<br>Cidadania em Itamaracá.</p>
+    <nav aria-label="Navegue">
+      <h4>Navegue</h4>
+      <a href="#inicio">Início</a>
+      <a href="#registrar">Registrar denúncia</a>
+      <a href="#mapa">Mapa de calor</a>
+      <a href="#protocolos">Protocolos</a>
+    </nav>
+    <nav aria-label="Transparência">
+      <h4>Transparência</h4>
+      <a href="#" data-more="Como funciona">Como funciona</a>
+      <a href="#" data-more="Privacidade e anonimato">Privacidade e anonimato</a>
+      <a href="#" data-more="Dados abertos">Dados abertos</a>
+    </nav>
+    <div>
+      <h4>Viu um problema?</h4>
+      <p>Seu registro pode ser o primeiro passo para a solução.</p>
+      <a href="#registrar" class="btn btn-yellow">Registrar agora <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 SaneaMap · Ilha de Itamaracá, PE</span>
+    <span>Feito com responsabilidade pela ilha.</span>
+  </div>
+</footer>
+
+<button class="help-fab" id="helpBtn" aria-label="Ajuda">?</button>
+
+<!-- ============ MODAL ============ -->
+<dialog id="modal" aria-labelledby="modalTitle">
+  <button class="modal-close" id="modalClose" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button>
+  <h3 id="modalTitle"></h3>
+  <div id="modalBody"></div>
+  <button class="btn btn-navy" id="modalOk">Entendi</button>
+</dialog>
+
+<script src="script.js"></script>
 </body>
 </html>
